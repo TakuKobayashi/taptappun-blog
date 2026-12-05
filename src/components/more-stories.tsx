@@ -2,7 +2,7 @@ import PostPreview from './post-preview';
 import type Post from '../interfaces/post';
 
 type Props = {
-  posts: Post[];
+  posts: Pick<Post, 'slug' | 'title' | 'coverImage' | 'date' | 'author' | 'excerpt'>[];
 };
 
 const MoreStories = ({ posts }: Props) => {

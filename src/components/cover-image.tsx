@@ -1,6 +1,5 @@
 import cn from 'classnames';
-import Link from 'next/link';
-import Image from 'next/image';
+import { postUrl } from '../lib/post-url';
 
 type Props = {
   title: string;
@@ -9,8 +8,9 @@ type Props = {
 };
 
 const CoverImage = ({ title, src, slug }: Props) => {
+  if (!src) return null;
   const image = (
-    <Image
+    <img
       src={src}
       alt={`Cover Image for ${title}`}
       className={cn('shadow-sm w-full', {
@@ -18,14 +18,16 @@ const CoverImage = ({ title, src, slug }: Props) => {
       })}
       width={1300}
       height={630}
+      loading="lazy"
+      style={{ height: 'auto' }}
     />
   );
   return (
     <div className="sm:mx-0">
       {slug ? (
-        <Link as={`/posts/${slug}`} href="/posts/[slug]" aria-label={title}>
+        <a href={postUrl(slug)} aria-label={title}>
           {image}
-        </Link>
+        </a>
       ) : (
         image
       )}
